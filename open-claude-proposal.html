@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Open Claude — Proposal Starter</title>
+<style>
+  :root {
+    --bg: #F7F5F2;
+    --text: #1C1A18;
+    --muted: #6B655E;
+    --accent: #3B5B52;
+    --card-bg: #FFFFFF;
+    --border: #E3DFD8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #15130F;
+      --text: #EDEAE4;
+      --muted: #9A9388;
+      --accent: #7FB3A0;
+      --card-bg: #1D1A15;
+      --border: #332E27;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    padding: 24px;
+  }
+  .card {
+    max-width: 420px;
+    width: 100%;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 32px 28px;
+    text-align: center;
+  }
+  h1 {
+    font-size: 17px;
+    font-weight: 600;
+    margin: 0 0 8px;
+  }
+  p {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.5;
+    margin: 0 0 20px;
+  }
+  a.fallback {
+    display: inline-block;
+    font-size: 15px;
+    font-weight: 600;
+    color: #fff;
+    background: var(--accent);
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+  }
+  a.fallback:hover { opacity: 0.9; }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <h1>Open Claude Desktop</h1>
+  <p>Opens Claude with the Create a Proposal skill ready to go. Attach the deal details and any required material once the chat opens.</p>
+  <a class="fallback" id="manualLink" href="#">Open Claude Desktop →</a>
+</div>
+
+<script>
+  const promptText = "Use the Create a Proposal skill to draft a proposal for the selected client. Attach either a Teams meeting transcript (.vtt, .docx, or .txt) or your own written notes about the engagement below, and confirm if there is any additional information required:";
+  const claudeUrl = "claude://claude.ai/new?q=" + encodeURIComponent(promptText);
+
+  document.getElementById("manualLink").href = claudeUrl;
+
+  // Plain top-level tab (opened by Power BI's Web URL action), not a sandboxed
+  // iframe, so an automatic redirect attempt is safe here.
+  window.location.href = claudeUrl;
+</script>
+
+</body>
+</html>
