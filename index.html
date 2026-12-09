@@ -77,7 +77,7 @@
 </div>
 
 <script>
-  const promptText = "Use the Create a Proposal skill to draft a proposal for the selected client, reference the following material for creating the proposal, and confirm if there is any additional information required:";
+  const promptText = "Use the Create a Proposal skill to draft a proposal for the selected client. Attach either a Teams meeting transcript (.vtt, .docx, or .txt) or your own written notes about the engagement below, and confirm if there is any additional information required:";
   const claudeUrl = "claude://claude.ai/new?q=" + encodeURIComponent(promptText);
 
   document.getElementById("manualLink").href = claudeUrl;
